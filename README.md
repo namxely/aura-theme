@@ -1,33 +1,93 @@
 # Aura Theme (`aura-theme`)
 
-> 🇻🇳 **Tiếng Việt:** Xem [Hướng dẫn cài đặt & sử dụng chi tiết (kèm ảnh minh họa)](docs/HUONG_DAN_VI.md).
+> 🇻🇳 **Hướng dẫn Tiếng Việt chi tiết kèm ảnh minh họa trực tiếp ngay bên dưới** · [Bản tách riêng (`docs/HUONG_DAN_VI.md`)](docs/HUONG_DAN_VI.md)
 
 Ultra-lightweight **Pure-Rust** CDP custom theme engine, lossless image/video wallpaper streamer, real-time Quota HUD & Zen UI toggle controls for **Antigravity IDE** — zero external crate dependencies, zero Node.js/Python runtime, zero live `backdrop-filter`, and zero CSS `:has()`.
 
-## Highlights
+![Aura Theme Overview](docs/images/02-overview-dark.png)
 
-- **Tiny Pure-Rust Single Binary**: Zero-dependency `std` Rust (`opt-level = "z"`, LTO, stripped) — ~518 KB executable and `< 1 MB` background RAM (`WmiPrvSE`-detached Windows daemon).
-- **Lossless Local Media & Video Streamer**: Built-in localhost HTTP Range (`206`) media server streams full-resolution images and `.mp4/.webm` videos directly from `wallpapers/` without re-compression or quality loss.
-- **GPU Auto-Orientation**: Automatically rotates vertical/rotated media (`auto`, `0°`, `90°`, `180°`, `270°`) with instant `↻ 90°` toggle inside **Aura Theme Studio**.
-- **Smooth 60 FPS & High-Contrast Surfaces**: Zero live `backdrop-filter`, zero CSS `:has()`, adaptive text boldness slider, and dark-glass contrast backing across sidebars, split panes, icon buttons, and titlebars.
-- **Live Auto-Sync Quota HUD**: Non-intrusive pill & floating card tracking active model and `5-Hour` / `1-Week` quota limits directly from Antigravity Settings without manual syncing.
-- **Zen UI Slide Controls**:
-  - **Sidebar Collapse (`«` / `Alt+S`)**: Smoothly collapses the left sidebar for a wide workspace.
-  - **Workspace Curtain (`⌄` / `Alt+Z` / `Esc`)**: Slides chat, split panes, and Overview panels downward to view your full lossless wallpaper or video unobstructed.
-- **8 Original Built-in Presets (6 Dark + 2 Light)**: `obsidian-glass`, `aurora-dark`, `cyber-amber`, `midnight-indigo`, `matcha-zen`, `sakura-night`, `arctic-light`, `paper-warm`.
+---
 
-## Quick Start (Windows)
+## Điểm Nổi Bật (Highlights)
 
-1. Build the release binary (requires Rust toolchain):
-   ```powershell
-   cargo build --release
-   ```
-2. Drop any full-resolution image (`.jpg`, `.png`, `.webp`) or video (`.mp4`, `.webm`) into `wallpapers/` (optional).
-3. Double-click **`aura-vi.bat`** (Tiếng Việt) or **`aura-en.bat`** (English) and choose **`[1]`** for guided all-in-one setup & silent Windows Startup installation.
-4. Inside Antigravity IDE:
-   - Click **`✦ Aura`** or press **`Ctrl+Shift+Alt+T`** to open **Aura Theme Studio** (`VI / EN`).
-   - Click **`«`** (or **`Alt+S`**) to collapse/expand the left sidebar.
-   - Click the top-center handle (or **`Alt+Z`** / **`Esc`**) to slide workspace panels down/up.
+- **Pure Rust siêu nhẹ (~518 KB, `< 1 MB` RAM)**: Biên dịch trực tiếp từ Rust chuẩn (`std`), không cần Node.js hay Python. Tiến trình ngầm tách rời khỏi Antigravity qua WMI, mở lại IDE là tự động áp dụng ngay.
+- **Giữ nguyên 100% độ nét ảnh & video (`wallpapers/`)**: Server `HTTP Range 206` tích hợp sẵn phát trực tiếp ảnh (`.jpg`, `.png`, `.webp`) và video (`.mp4`, `.webm`, `.mov`) ở độ phân giải gốc, không nén mờ.
+- **Tự nhận biết & xoay chiều GPU**: Hỗ trợ `Tự động khớp màn hình` hoặc xoay tay `0° / 90° / 180° / 270°` cho ảnh/video dọc hoặc ngang.
+- **Mượt 60 FPS & đọc chữ cực rõ**: Không dùng `backdrop-filter` hay CSS `:has()`, tự bọc nền kính tối cho thanh bên, khung chat, thanh tiêu đề, các nút icon và split pane.
+- **8 giao diện gốc + Aura Quota HUD + Zen UI**: Theo dõi trực tiếp model & hạn mức `5H / 1W`, kèm nút thu gọn sidebar (`Alt+S`) và thanh trượt ẩn giao diện để ngắm trọn nền (`Alt+Z`).
+
+---
+
+## Hướng Dẫn Cài Đặt & Sử Dụng (Tiếng Việt)
+
+### Bước 1 — Tải về & Chạy bộ cài tự động (`aura-vi.bat`)
+
+**Yêu cầu:** Windows 10/11 (64-bit), đã cài **Antigravity IDE** và **Rust** (tải tại [rustup.rs](https://rustup.rs/) hoặc `winget install Rustlang.Rustup`).
+
+```powershell
+git clone https://github.com/namxely/aura-theme.git
+cd aura-theme
+```
+
+Nhấp đúp vào **`aura-vi.bat`** (hoặc **`aura-en.bat`** cho tiếng Anh), sau đó nhập **`1`** rồi nhấn **Enter** để cài trọn gói từ A–Z (tự vá shortcut Antigravity kể cả Taskbar, cài chạy ngầm ẩn theo Windows, chọn theme & ảnh nền):
+
+![Menu cài đặt aura-vi.bat](docs/images/01-launcher-menu.png)
+
+> Bạn chỉ cần chạy mục **`[1]` một lần duy nhất**. Những lần mở Antigravity sau (kể cả khi khởi động lại máy), giao diện và hình nền sẽ tự động có sẵn.
+
+---
+
+### Bước 2 — Làm quen giao diện & 4 nút điều khiển trên thanh trên cùng
+
+| Ký hiệu | Phím tắt | Tác dụng |
+| :--- | :--- | :--- |
+| **`«`** (góc trên trái cạnh `🔍`) | **`Alt + S`** | Thu gọn / mở rộng thanh danh sách bên trái |
+| **`— ⌄`** (giữa thanh tiêu đề) | **`Alt + Z`** / **`Esc`** | Trượt toàn bộ khung chat, code & Overview xuống ngắm trọn nền |
+| **`✦ Gemini · 5H · 1W`** (góc phải) | Click trực tiếp | Mở thẻ **Aura Quota HUD** xem hạn mức 5 giờ & 1 tuần |
+| **`✦ Aura`** (góc trên phải) | **`Ctrl + Shift + Alt + T`** | Mở **Aura Theme Studio** |
+
+---
+
+### Bước 3 — Tùy chỉnh giao diện, độ đậm chữ & đổi ảnh/video nền
+
+Bấm **`✦ Aura`** (hoặc nhấn **`Ctrl+Shift+Alt+T`**) để mở bảng cài đặt:
+
+![Bảng cài đặt Aura Theme Studio](docs/images/03-aura-studio.png)
+
+1. **Chọn 1 trong 8 bảng màu (6 Tối + 2 Sáng)**: `Obsidian Glass`, `Aurora Dark`, `Cyber Amber`, `Midnight Indigo`, `Matcha Zen`, `Sakura Night`, `Arctic Light`, `Paper Warm`.
+2. **Tinh chỉnh trực tiếp 4 thanh trượt**: `Độ tối phủ nền`, `Độ sáng điểm nhấn`, `Độ mờ ảnh / video`, và `Độ đậm & rõ chữ`.
+3. **Đưa ảnh/video chất lượng gốc vào nền**: Chép trực tiếp ảnh hoặc video (`.mp4`, `.webm`, `.jpg`, `.png`) vào thư mục **`wallpapers/`**, rồi bấm chọn tên file ngay trong Studio hoặc nhấn **`⏭ Đổi tiếp`** (nếu ảnh/video bị quay ngang, bấm **`↻ Xoay 90°`**).
+
+Minh họa khi chuyển sang giao diện sáng **`Arctic Light`**:
+
+![Giao diện sáng Arctic Light](docs/images/07-light-theme.png)
+
+---
+
+### Bước 4 — Theo dõi hạn mức Model trực tiếp (`AURA QUOTA`)
+
+Bấm vào viên thuốc **`✦ Gemini · ...`** ở góc trên phải để xem nhanh model đang dùng, hạn mức `5 giờ` & `1 tuần`, đồng thời đổi nhanh nền kế tiếp (`⏭ Đổi tiếp`) hoặc mở cài đặt `Models ↗`:
+
+![Thẻ Aura Quota HUD](docs/images/04-quota-hud.png)
+
+---
+
+### Bước 5 — Thu gọn Sidebar & Trượt giao diện ngắm trọn hình/video nền
+
+- **Thu gọn Sidebar (`«` hoặc `Alt+S`)** để mở rộng vùng làm việc tối đa:
+
+![Chế độ thu gọn Sidebar](docs/images/05-sidebar-collapsed.png)
+
+- **Trượt giao diện xuống (`— ⌄` hoặc `Alt+Z`)** để ngắm toàn bộ video/ảnh nền đang chạy mà không bị che khuất; bấm **`— ⌃`** (hoặc `Alt+Z` / `Esc`) để kéo giao diện làm việc trở lại:
+
+![Chế độ trượt giao diện xuống ngắm trọn video nền](docs/images/06-curtain-down.png)
+
+---
+
+### Bước 6 — Sửa lỗi & Gỡ cài đặt hoàn toàn
+
+- Nếu mở Antigravity chưa thấy theme nạp: mở `aura-vi.bat` → chọn **`[6] Kiểm tra & Sửa lỗi kết nối Antigravity`** (hoặc `.\aura-vi.bat repair`).
+- Để gỡ bỏ hoàn toàn và trả Antigravity về giao diện mặc định: mở `aura-vi.bat` → chọn **`[7] Gỡ cài đặt hoàn toàn`**.
 
 ## CLI Reference
 
