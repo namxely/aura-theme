@@ -1,0 +1,122 @@
+html, body, #root, .monaco-workbench { background: transparent !important; color: var(--aura-text); }
+#root, .monaco-workbench .part { position: relative; z-index: 1; }
+.agy-shell, .agy-inset-shell {
+  --background: transparent !important; --shell-canvas: transparent !important;
+  --foreground: var(--aura-text) !important; --secondary-foreground: var(--aura-text) !important;
+  --muted-foreground: var(--aura-muted-bright, #e2e8f0) !important;
+  --sidebar: color-mix(in srgb, var(--aura-bg) 80%, transparent) !important;
+  --color-sidebar: color-mix(in srgb, var(--aura-bg) 80%, transparent) !important;
+  background: transparent !important; background-color: transparent !important; color: var(--aura-text);
+}
+.agy-shell > div.shrink-0.flex, .agy-shell [class*="@container/titlebar"],
+.agy-inset-shell > .absolute.left-0.top-0.z-50, .agy-inset-shell > .absolute.right-0.z-50,
+.agy-inset-shell .h-full.w-full.flex.flex-col.browser-hole-ancestor > .agy-layout-vars.shrink-0.border-b,
+.agy-shell .relative.flex.items-center.border-b.shrink-0 {
+  background: color-mix(in srgb, var(--aura-bg) 82%, transparent) !important;
+  border-color: var(--aura-border) !important; color: var(--aura-text) !important;
+}
+.agy-shell .bg-sidebar {
+  background: color-mix(in srgb, var(--aura-bg) 80%, transparent) !important;
+  border-right: 1px solid var(--aura-border) !important;
+}
+.agy-shell nav, .agy-shell [role="tablist"], .agy-shell [class*="toolbar"], .agy-shell header {
+  background: color-mix(in srgb, var(--aura-bg) 80%, transparent) !important;
+  border-color: var(--aura-border) !important; border-radius: 8px;
+}
+.agy-shell input:not([type="range"]):not([type="checkbox"]):not(.text-transparent):not(.bg-transparent),
+.agy-shell [role="tab"] {
+  background: color-mix(in srgb, var(--aura-bg) 84%, transparent) !important;
+  color: var(--aura-text) !important; border-color: var(--aura-border) !important;
+}
+.agy-shell input.text-transparent {
+  background: transparent !important; color: transparent !important; border-color: transparent !important;
+}
+.agy-shell form > div.rounded-full, .agy-shell form div.rounded-full, .agy-shell .agy-aux-tab {
+  background: color-mix(in srgb, var(--aura-bg) 88%, transparent) !important;
+  border: 1px solid var(--aura-border) !important; color: var(--aura-text) !important;
+}
+.agy-shell .animate-overview-panel, .agy-shell .divide-y,
+.agy-inset-shell .h-full.w-full.flex.flex-col.browser-hole-ancestor > .flex-grow.basis-0.overflow-hidden,
+.agy-inset-shell .browser-hole-opaque ~ .browser-hole-opaque,
+.agy-inset-shell [data-panel-id] ~ [data-panel-id] {
+  background: color-mix(in srgb, var(--aura-bg) 80%, transparent) !important;
+  border-left: 1px solid var(--aura-border) !important; border-radius: 12px;
+}
+.agy-shell .agy-button-icon, .agy-shell .agy-button-icon-lg, .agy-shell .agy-button-icon-sm {
+  background: color-mix(in srgb, var(--aura-bg) 72%, transparent) !important;
+  color: var(--aura-text) !important;
+  border: 1px solid color-mix(in srgb, var(--aura-border) 85%, transparent) !important;
+}
+.agy-shell .agy-button-icon:hover, .agy-shell .agy-button-icon-lg:hover, .agy-shell .agy-button-icon-sm:hover {
+  background: color-mix(in srgb, var(--aura-bg) 90%, transparent) !important;
+}
+.agy-shell .bg-sidebar .agy-button-icon, .agy-shell .bg-sidebar .agy-button-icon-sm,
+.agy-shell .surface-composer-card .agy-button-icon {
+  background: transparent !important; border-color: transparent !important;
+}
+.agy-shell button svg { color: inherit; }
+.agy-shell .surface-composer { background: var(--aura-border) !important; }
+.agy-shell .surface-composer-card, .agy-shell .agy-user-bubble {
+  background: color-mix(in srgb, var(--aura-bg) 84%, transparent) !important;
+  border: 1px solid var(--aura-border) !important; color: var(--aura-text) !important;
+}
+.agy-shell .text-base.leading-relaxed.select-text {
+  background: color-mix(in srgb, var(--aura-bg) 84%, transparent) !important;
+  border: 1px solid var(--aura-border) !important; border-radius: 13px !important;
+  padding: 12px 15px !important; color: var(--aura-text) !important;
+}
+.agy-shell .files-changed-header, .agy-shell .scroll-mt-4 button.group.flex,
+.agy-shell .bleed-contain button.group.flex, .agy-shell .my-1\.5.rounded-xl.border,
+.agy-shell .scroll-mt-4 .tabular-nums {
+  background: color-mix(in srgb, var(--aura-bg) 80%, transparent) !important;
+  border: 1px solid var(--aura-border); border-radius: 9px; padding: 3px 9px; color: var(--aura-text) !important;
+}
+.agy-shell .scroll-mt-4 > div > div > .flex.items-center,
+.agy-shell .scroll-mt-4 .flex.flex-wrap.items-center.pt-3,
+.agy-shell .scroll-mt-4 .flex.flex-row.items-center.justify-end,
+.agy-shell .scroll-mt-4 .flex.flex-row.items-center.gap-1.overflow-hidden {
+  background: color-mix(in srgb, var(--aura-bg) 78%, transparent) !important;
+  border: 1px solid color-mix(in srgb, var(--aura-border) 70%, transparent);
+  border-radius: 8px; padding: 3px 8px; color: var(--aura-text) !important;
+}
+[role="dialog"]:not(#aura-modal):not(#aura-hud-card), [role="alertdialog"],
+[role="menu"], [role="listbox"], [role="tooltip"] {
+  background: rgba(11, 14, 20, 0.94) !important; color: #f8fafc !important; border: 1px solid var(--aura-border) !important;
+}
+[data-aura-mode="light"] [role="dialog"]:not(#aura-modal):not(#aura-hud-card),
+[data-aura-mode="light"] [role="alertdialog"], [data-aura-mode="light"] [role="menu"],
+[data-aura-mode="light"] [role="listbox"], [data-aura-mode="light"] [role="tooltip"] {
+  background: rgba(255, 255, 255, 0.95) !important; color: #0f172a !important;
+}
+[data-aura-silent="1"] [role="dialog"]:not(#aura-modal):not(#aura-hud-card),
+[data-aura-silent="1"] [class*="backdrop"] { opacity: 0 !important; pointer-events: none !important; transition: none !important; }
+.agy-shell .opacity-50, .agy-shell .opacity-60, .agy-shell .agy-hover-label { opacity: 0.94 !important; }
+[data-aura-bold="1"] .agy-shell .text-base, [data-aura-bold="1"] .agy-shell .text-base *,
+[data-aura-bold="1"] .agy-shell .bg-sidebar button, [data-aura-bold="1"] .agy-shell .bg-sidebar a,
+[data-aura-bold="1"] .agy-shell .bg-sidebar span, [data-aura-bold="1"] .agy-shell > div.shrink-0.flex *,
+[data-aura-bold="1"] .agy-shell nav {
+  font-weight: var(--aura-fw, 530) !important;
+  text-shadow: var(--aura-tshadow, 0 1px 2px rgba(0, 0, 0, 0.85));
+}
+.monaco-workbench .part.titlebar, .monaco-workbench .part.statusbar {
+  background: var(--aura-surface-2) !important; border-color: var(--aura-border) !important;
+}
+.monaco-workbench .part.sidebar, .monaco-workbench .part.activitybar,
+.monaco-workbench .part.auxiliarybar, .monaco-workbench .part.panel {
+  background: var(--aura-surface) !important; border-color: var(--aura-border) !important;
+}
+.monaco-workbench .part.editor, .monaco-workbench .part.editor > .content,
+.monaco-workbench .editor-container, .monaco-editor, .monaco-editor .margin, .monaco-editor-background {
+  background-color: color-mix(in srgb, var(--aura-bg) 78%, transparent) !important;
+}
+.monaco-workbench .monaco-list-row.selected, .monaco-workbench .monaco-list-row.focused {
+  background: var(--aura-accent-soft) !important;
+}
+.monaco-workbench .part.activitybar .action-item.checked .active-item-indicator::before {
+  border-left-color: var(--aura-accent) !important;
+}
+[data-aura-mode="light"] .monaco-workbench, [data-aura-mode="light"] .monaco-workbench .part.sidebar,
+[data-aura-mode="light"] .monaco-workbench .part.titlebar, [data-aura-mode="light"] .monaco-workbench .part.statusbar {
+  color: var(--aura-text) !important;
+}
+[data-aura-compact="1"] .monaco-workbench .part.sidebar .monaco-list-row { padding-top: 0 !important; padding-bottom: 0 !important; }

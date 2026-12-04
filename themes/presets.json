@@ -1,0 +1,154 @@
+[
+  {
+    "id": "obsidian-glass",
+    "name": "Obsidian Glass",
+    "tagline": "Deep obsidian slate with specular cobalt glow",
+    "taglineVi": "Nền đá Obsidian trầm với ánh xanh Cobalt sắc nét",
+    "mode": "dark",
+    "swatches": ["#0b0e14", "#121722", "#3b82f6"],
+    "vars": {
+      "--aura-bg": "#0b0e14",
+      "--aura-surface": "rgba(18, 23, 34, 0.78)",
+      "--aura-surface-2": "rgba(26, 33, 48, 0.86)",
+      "--aura-border": "rgba(148, 163, 184, 0.14)",
+      "--aura-accent": "#3b82f6",
+      "--aura-accent-soft": "rgba(59, 130, 246, 0.18)",
+      "--aura-text": "#e2e8f0",
+      "--aura-muted": "#94a3b8",
+      "--aura-bg-layer": "radial-gradient(1100px 620px at 14% 8%, rgba(59,130,246,0.22), transparent 62%), radial-gradient(880px 560px at 88% 84%, rgba(99,102,241,0.16), transparent 60%), linear-gradient(155deg, #090c12 0%, #0d121c 55%, #07090e 100%)"
+    }
+  },
+  {
+    "id": "aurora-dark",
+    "name": "Aurora Dark",
+    "tagline": "Midnight teal, emerald & violet northern lights",
+    "taglineVi": "Cực quang đêm xanh ngọc, lục bảo & ánh tím dịu",
+    "mode": "dark",
+    "swatches": ["#071116", "#0d1b22", "#10b981"],
+    "vars": {
+      "--aura-bg": "#071116",
+      "--aura-surface": "rgba(13, 27, 34, 0.78)",
+      "--aura-surface-2": "rgba(18, 36, 45, 0.86)",
+      "--aura-border": "rgba(45, 212, 191, 0.16)",
+      "--aura-accent": "#10b981",
+      "--aura-accent-soft": "rgba(16, 185, 129, 0.18)",
+      "--aura-text": "#e6fffa",
+      "--aura-muted": "#8fb3ad",
+      "--aura-bg-layer": "radial-gradient(960px 540px at 18% 12%, rgba(16,185,129,0.22), transparent 62%), radial-gradient(880px 520px at 82% 18%, rgba(139,92,246,0.18), transparent 60%), radial-gradient(760px 460px at 55% 88%, rgba(6,182,212,0.16), transparent 60%), linear-gradient(160deg, #060e13 0%, #091820 55%, #060b10 100%)"
+    }
+  },
+  {
+    "id": "cyber-amber",
+    "name": "Cyber Amber",
+    "tagline": "Volcanic charcoal with refined amber-gold grid",
+    "taglineVi": "Than tối hiện đại kết hợp lưới hổ phách tinh tế",
+    "mode": "dark",
+    "swatches": ["#110e0c", "#1c1713", "#f59e0b"],
+    "vars": {
+      "--aura-bg": "#110e0c",
+      "--aura-surface": "rgba(28, 23, 19, 0.80)",
+      "--aura-surface-2": "rgba(38, 31, 25, 0.88)",
+      "--aura-border": "rgba(245, 158, 11, 0.17)",
+      "--aura-accent": "#f59e0b",
+      "--aura-accent-soft": "rgba(245, 158, 11, 0.18)",
+      "--aura-text": "#fef3c7",
+      "--aura-muted": "#b8a68e",
+      "--aura-bg-layer": "url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='48'%3E%3Cpath d='M48 0H0v48' fill='none' stroke='%23f59e0b' stroke-opacity='.05'/%3E%3C/svg%3E\"), radial-gradient(980px 580px at 84% 14%, rgba(245,158,11,0.18), transparent 60%), radial-gradient(760px 500px at 12% 85%, rgba(234,88,12,0.14), transparent 60%), linear-gradient(155deg, #0e0b09 0%, #17120e 55%, #0c0907 100%)"
+    }
+  },
+  {
+    "id": "midnight-indigo",
+    "name": "Midnight Indigo",
+    "tagline": "Deep royal ink with soft periwinkle luminosity",
+    "taglineVi": "Xanh chàm hoàng gia dịu mắt với ánh tím nhẹ",
+    "mode": "dark",
+    "swatches": ["#0b0c1a", "#14162c", "#818cf8"],
+    "vars": {
+      "--aura-bg": "#0b0c1a",
+      "--aura-surface": "rgba(20, 22, 44, 0.78)",
+      "--aura-surface-2": "rgba(29, 32, 62, 0.86)",
+      "--aura-border": "rgba(129, 140, 248, 0.17)",
+      "--aura-accent": "#818cf8",
+      "--aura-accent-soft": "rgba(129, 140, 248, 0.20)",
+      "--aura-text": "#eef2ff",
+      "--aura-muted": "#9ba3cf",
+      "--aura-bg-layer": "radial-gradient(920px 560px at 22% 14%, rgba(129,140,248,0.23), transparent 62%), radial-gradient(840px 540px at 84% 82%, rgba(56,189,248,0.15), transparent 60%), linear-gradient(160deg, #090a15 0%, #111329 55%, #080912 100%)"
+    }
+  },
+  {
+    "id": "matcha-zen",
+    "name": "Matcha Zen",
+    "tagline": "Calm botanical dark slate with sage-green balance",
+    "taglineVi": "Xanh trà matcha dịu nhẹ, cân bằng khi code lâu",
+    "mode": "dark",
+    "swatches": ["#0c120f", "#141e19", "#6ee7b7"],
+    "vars": {
+      "--aura-bg": "#0c120f",
+      "--aura-surface": "rgba(20, 30, 25, 0.80)",
+      "--aura-surface-2": "rgba(27, 40, 34, 0.88)",
+      "--aura-border": "rgba(110, 231, 183, 0.15)",
+      "--aura-accent": "#34d399",
+      "--aura-accent-soft": "rgba(52, 211, 153, 0.18)",
+      "--aura-text": "#ecfdf5",
+      "--aura-muted": "#92b0a2",
+      "--aura-bg-layer": "radial-gradient(920px 560px at 16% 16%, rgba(52,211,153,0.18), transparent 62%), radial-gradient(760px 480px at 84% 78%, rgba(163,230,53,0.12), transparent 60%), linear-gradient(155deg, #0a0f0c 0%, #101914 55%, #090d0b 100%)"
+    }
+  },
+  {
+    "id": "sakura-night",
+    "name": "Sakura Night",
+    "tagline": "Twilight plum canvas with soft rose-petal glow",
+    "taglineVi": "Nền đêm hoa anh đào ánh hồng tím sang trọng",
+    "mode": "dark",
+    "swatches": ["#140c14", "#211420", "#f472b6"],
+    "vars": {
+      "--aura-bg": "#140c14",
+      "--aura-surface": "rgba(33, 20, 32, 0.80)",
+      "--aura-surface-2": "rgba(46, 28, 44, 0.88)",
+      "--aura-border": "rgba(244, 114, 182, 0.17)",
+      "--aura-accent": "#f472b6",
+      "--aura-accent-soft": "rgba(244, 114, 182, 0.19)",
+      "--aura-text": "#fdf2f8",
+      "--aura-muted": "#c49db2",
+      "--aura-bg-layer": "radial-gradient(920px 560px at 78% 12%, rgba(244,114,182,0.22), transparent 60%), radial-gradient(840px 520px at 16% 84%, rgba(168,85,247,0.16), transparent 60%), linear-gradient(155deg, #110a11 0%, #1c111b 55%, #0e080e 100%)"
+    }
+  },
+  {
+    "id": "arctic-light",
+    "name": "Arctic Light",
+    "tagline": "Frosted ice daylight surface with crisp dark ink",
+    "taglineVi": "Giao diện sáng băng tuyết ban ngày, chữ rõ nét",
+    "mode": "light",
+    "swatches": ["#f1f5f9", "#ffffff", "#0284c7"],
+    "vars": {
+      "--aura-bg": "#f1f5f9",
+      "--aura-surface": "rgba(255, 255, 255, 0.84)",
+      "--aura-surface-2": "rgba(248, 250, 252, 0.92)",
+      "--aura-border": "rgba(15, 23, 42, 0.11)",
+      "--aura-accent": "#0284c7",
+      "--aura-accent-soft": "rgba(2, 132, 199, 0.14)",
+      "--aura-text": "#0f172a",
+      "--aura-muted": "#475569",
+      "--aura-bg-layer": "radial-gradient(960px 560px at 16% 12%, rgba(56,189,248,0.22), transparent 62%), radial-gradient(820px 520px at 86% 84%, rgba(99,102,241,0.14), transparent 60%), linear-gradient(160deg, #f8fafc 0%, #e2e8f0 100%)"
+    }
+  },
+  {
+    "id": "paper-warm",
+    "name": "Paper Warm",
+    "tagline": "Warm ivory editorial paper with terracotta ink",
+    "taglineVi": "Giấy ngà ấm áp dễ chịu cùng điểm nhấn cam đất",
+    "mode": "light",
+    "swatches": ["#f8f4ec", "#fffdf8", "#c2410c"],
+    "vars": {
+      "--aura-bg": "#f8f4ec",
+      "--aura-surface": "rgba(255, 253, 248, 0.86)",
+      "--aura-surface-2": "rgba(246, 240, 229, 0.92)",
+      "--aura-border": "rgba(68, 52, 36, 0.12)",
+      "--aura-accent": "#c2410c",
+      "--aura-accent-soft": "rgba(194, 65, 12, 0.13)",
+      "--aura-text": "#292018",
+      "--aura-muted": "#6b5b4b",
+      "--aura-bg-layer": "radial-gradient(920px 540px at 82% 12%, rgba(234,88,12,0.14), transparent 60%), radial-gradient(820px 520px at 14% 84%, rgba(217,119,6,0.12), transparent 60%), linear-gradient(160deg, #fbf8f1 0%, #efe7d8 100%)"
+    }
+  }
+]

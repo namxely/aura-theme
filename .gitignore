@@ -1,0 +1,8 @@
+target/
+dist/
+tests/
+*.log
+.DS_Store
+Thumbs.db
+wallpapers/*
+!wallpapers/README.txt

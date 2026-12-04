@@ -1,0 +1,161 @@
+:root {
+  --aura-bg: #0b0e14;
+  --aura-surface: rgba(18, 23, 34, 0.78);
+  --aura-surface-2: rgba(26, 33, 48, 0.86);
+  --aura-border: rgba(148, 163, 184, 0.16);
+  --aura-accent: #3b82f6;
+  --aura-accent-soft: rgba(59, 130, 246, 0.18);
+  --aura-text: #f8fafc;
+  --aura-muted: #94a3b8;
+  --aura-dim: 0.35;
+  --aura-accent-mix: 100%;
+  --aura-wallpaper-url: none;
+  --aura-bg-filter: none;
+  --vscode-editor-background: color-mix(in srgb, var(--aura-bg) 82%, transparent);
+  --vscode-sideBar-background: var(--aura-surface);
+  --vscode-activityBar-background: var(--aura-surface);
+  --vscode-titleBar-activeBackground: var(--aura-surface-2);
+  --vscode-statusBar-background: var(--aura-surface-2);
+  --vscode-panel-background: var(--aura-surface);
+  --vscode-editorGroupHeader-tabsBackground: var(--aura-surface);
+}
+#aura-bg-layer {
+  position: fixed; inset: 0; z-index: 0; pointer-events: none; contain: strict; overflow: hidden;
+  background-color: var(--aura-bg); background-image: var(--aura-bg-layer, none);
+  background-size: cover; background-position: center; background-repeat: no-repeat;
+  filter: var(--aura-bg-filter, none);
+}
+#aura-bg-img, #aura-bg-video {
+  position: absolute; top: 50%; left: 50%; object-fit: cover; pointer-events: none; z-index: 0;
+  image-rendering: high-quality; transform-origin: center center;
+}
+.aura-fit-0 { width: 100vw; height: 100vh; transform: translate(-50%, -50%); }
+.aura-fit-180 { width: 100vw; height: 100vh; transform: translate(-50%, -50%) rotate(180deg); }
+.aura-fit-90 { width: 100vh; height: 100vw; transform: translate(-50%, -50%) rotate(90deg); }
+.aura-fit-270 { width: 100vh; height: 100vw; transform: translate(-50%, -50%) rotate(270deg); }
+#aura-bg-layer::after {
+  content: ""; position: absolute; inset: 0; z-index: 1;
+  background: var(--aura-bg); opacity: var(--aura-dim, 0.35); transition: opacity 150ms ease;
+}
+#aura-trigger-btn {
+  display: inline-flex; align-items: center; gap: 5px; height: 22px; padding: 0 10px;
+  border-radius: 999px; border: 1px solid var(--aura-accent); background: var(--aura-surface-2);
+  color: var(--aura-text); font: 600 11px/1 system-ui, -apple-system, sans-serif;
+  cursor: pointer; transition: transform 150ms ease; -webkit-app-region: no-drag;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.45);
+}
+#aura-trigger-btn:hover { transform: translateY(-0.5px); }
+#aura-trigger-btn.aura-floating { position: fixed; top: 7px; right: 156px; z-index: 99990; }
+#aura-modal-backdrop {
+  position: fixed; inset: 0; z-index: 99999; display: flex; align-items: center; justify-content: center;
+  background: rgba(5, 8, 14, 0.72); font-family: system-ui, -apple-system, Segoe UI, sans-serif;
+}
+#aura-modal {
+  width: min(650px, 92vw); max-height: 88vh; overflow-y: auto; border-radius: 14px;
+  border: 1px solid var(--aura-border); background: var(--aura-bg); color: var(--aura-text);
+  box-shadow: 0 24px 64px rgba(0, 0, 0, 0.55); padding: 18px 20px;
+}
+.aura-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 14px; gap: 8px; }
+.aura-title { font-size: 15px; font-weight: 700; display: flex; align-items: center; gap: 8px; }
+.aura-badge {
+  font-size: 10px; padding: 2px 7px; border-radius: 999px;
+  background: var(--aura-accent-soft); color: var(--aura-accent); border: 1px solid var(--aura-border);
+}
+.aura-close, .aura-lang {
+  background: var(--aura-surface-2); border: 1px solid var(--aura-border); color: var(--aura-text);
+  height: 28px; border-radius: 8px; cursor: pointer; font-size: 12px; padding: 0 9px;
+}
+.aura-lang { font-weight: 600; }
+.aura-lang:hover, .aura-close:hover { border-color: var(--aura-accent); }
+.aura-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 9px; margin-bottom: 14px; }
+.aura-card {
+  display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 10px 12px;
+  border-radius: 10px; text-align: left; cursor: pointer; border: 1px solid var(--aura-border);
+  background: var(--aura-surface-2); color: var(--aura-text); transition: border-color 150ms ease, transform 150ms ease;
+}
+.aura-card:hover { border-color: var(--aura-accent); transform: translateY(-1px); }
+.aura-card.active { border-color: var(--aura-accent); box-shadow: 0 0 0 1px var(--aura-accent) inset; }
+.aura-card-name { font-size: 12.5px; font-weight: 600; }
+.aura-card-tag { font-size: 10.5px; color: var(--aura-muted); margin-top: 2px; }
+.aura-swatches { display: flex; gap: 4px; flex-shrink: 0; }
+.aura-swatches span { width: 12px; height: 12px; border-radius: 50%; border: 1px solid rgba(255,255,255,0.2); }
+.aura-controls { display: grid; gap: 10px; border-top: 1px solid var(--aura-border); padding-top: 13px; }
+.aura-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; font-size: 12.5px; }
+.aura-row input[type="range"] { width: 200px; accent-color: var(--aura-accent); cursor: pointer; }
+.aura-row select, .aura-btn {
+  background: var(--aura-surface-2); color: var(--aura-text); border: 1px solid var(--aura-border);
+  border-radius: 7px; padding: 5px 10px; font-size: 12px; cursor: pointer;
+}
+.aura-btn:hover { border-color: var(--aura-accent); }
+.aura-actions { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+.aura-chips { display: flex; gap: 6px; flex-wrap: wrap; padding: 2px 0; }
+.aura-chip {
+  background: var(--aura-surface-2); color: var(--aura-text); border: 1px solid var(--aura-border);
+  border-radius: 999px; padding: 4px 10px; font-size: 11.5px; cursor: pointer;
+}
+.aura-chip.active { border-color: var(--aura-accent); background: var(--aura-accent-soft); font-weight: 600; }
+.aura-hint { font-size: 11.5px; color: var(--aura-muted); }
+#aura-hud-pill {
+  position: fixed; top: 7px; right: 234px; z-index: 99990; height: 22px; padding: 0 10px;
+  border-radius: 999px; border: 1px solid var(--aura-accent); background: var(--aura-surface-2);
+  color: var(--aura-text); font: 600 11px/1 system-ui, -apple-system, sans-serif;
+  cursor: pointer; display: inline-flex; align-items: center; gap: 5px;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.45); -webkit-app-region: no-drag;
+}
+#aura-hud-card {
+  position: fixed; top: 38px; right: 156px; width: 324px; z-index: 99995; padding: 14px;
+  border-radius: 13px; border: 1px solid var(--aura-accent); background: var(--aura-bg);
+  color: var(--aura-text); box-shadow: 0 20px 50px rgba(0, 0, 0, 0.65);
+  font-family: system-ui, -apple-system, Segoe UI, sans-serif; display: grid; gap: 10px;
+}
+.aura-hud-head, .aura-hud-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.aura-hud-title { font-size: 13px; font-weight: 700; display: flex; align-items: center; gap: 6px; }
+.aura-hud-age, .aura-hud-sub { font-size: 11px; color: var(--aura-muted); }
+.aura-hud-box {
+  background: var(--aura-surface-2); border: 1px solid var(--aura-border);
+  border-radius: 10px; padding: 9px 11px; display: grid; gap: 6px;
+}
+.aura-hud-lbl { font-size: 11px; font-weight: 700; letter-spacing: 0.3px; }
+.aura-hud-meta { font-size: 11.5px; font-weight: 700; color: var(--aura-accent); }
+.aura-bar { height: 7px; border-radius: 999px; background: rgba(148, 163, 184, 0.16); overflow: hidden; }
+.aura-bar-fill {
+  height: 100%; border-radius: 999px;
+  background: linear-gradient(90deg, var(--aura-accent), #38bdf8); transition: width 200ms ease;
+}
+.aura-hud-foot { display: flex; gap: 7px; }
+.aura-hud-sync { flex: 1; background: var(--aura-accent-soft); border-color: var(--aura-accent); font-weight: 600; }
+#aura-btn-sidebar, #aura-btn-curtain {
+  position: fixed; z-index: 99990; display: inline-flex; align-items: center; justify-content: center;
+  border-radius: 999px; cursor: pointer; -webkit-app-region: no-drag; color: var(--aura-text);
+  pointer-events: auto !important; opacity: 1 !important; visibility: visible !important;
+  background: color-mix(in srgb, var(--aura-bg) 83%, transparent); box-shadow: 0 2px 10px rgba(0, 0, 0, 0.45);
+  border: 1px solid color-mix(in srgb, var(--aura-accent) 50%, var(--aura-border)); transition: 200ms ease;
+}
+#aura-btn-sidebar { width: 28px; height: 28px; }
+#aura-btn-curtain { height: 22px; min-width: 58px; padding: 0 12px; gap: 5px; transform: translateX(-50%); }
+#aura-btn-sidebar:hover, #aura-btn-curtain:hover { border-color: var(--aura-accent); background: var(--aura-surface-2); }
+#aura-btn-curtain:hover, [data-aura-curtain="1"] #aura-btn-curtain { min-width: 74px; }
+#aura-btn-curtain .aura-grip { width: 18px; height: 3px; border-radius: 99px; background: color-mix(in srgb, var(--aura-text) 55%, transparent); }
+#aura-btn-sidebar svg, #aura-btn-curtain svg { transition: transform 280ms cubic-bezier(0.22, 1, 0.36, 1); }
+[data-aura-hide-sidebar="1"] #aura-btn-sidebar, [data-aura-curtain="1"] #aura-btn-curtain {
+  border-color: var(--aura-accent); background: var(--aura-accent-soft);
+}
+[data-aura-hide-sidebar="1"] #aura-btn-sidebar svg, [data-aura-curtain="1"] #aura-btn-curtain svg { transform: rotate(180deg); }
+.agy-inset-shell > div.relative.flex > div:first-child {
+  max-width: 420px; transition: max-width 280ms cubic-bezier(0.22, 1, 0.36, 1), opacity 220ms ease, transform 280ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+[data-aura-hide-sidebar="1"] .agy-inset-shell > div.relative.flex > div:first-child,
+[data-aura-hide-sidebar="1"] .agy-inset-shell > div.relative.flex > div:nth-child(2) {
+  max-width: 0 !important; width: 0 !important; min-width: 0 !important; flex: 0 0 0px !important;
+  opacity: 0 !important; transform: translateX(-24px); overflow: hidden !important; pointer-events: none !important;
+}
+[data-aura-hide-sidebar="1"] .agy-shell [class*="@container/titlebar"] { padding-left: 214px !important; transition: padding-left 280ms ease; }
+.agy-sheet .browser-hole-opaque > .flex-1.min-h-0:not(.browser-hole-opaque),
+.agy-inset-shell .h-full.w-full.flex.flex-col.browser-hole-ancestor > .flex-grow.basis-0.overflow-hidden {
+  transition: transform 360ms cubic-bezier(0.22, 1, 0.36, 1), opacity 280ms ease; will-change: transform, opacity;
+}
+[data-aura-curtain="1"] .agy-sheet .browser-hole-opaque > .flex-1.min-h-0:not(.browser-hole-opaque),
+[data-aura-curtain="1"] .agy-inset-shell .h-full.w-full.flex.flex-col.browser-hole-ancestor > .flex-grow.basis-0.overflow-hidden {
+  transform: translateY(calc(100% + 48px)) !important; opacity: 0 !important; pointer-events: none !important;
+}
+[data-aura-curtain="1"] #aura-bg-layer::after { opacity: 0.06 !important; }
