@@ -6,14 +6,15 @@
 
 ## Mục Lục
 1. [Điểm nổi bật](#1-điểm-nổi-bật)
-2. [Yêu cầu trước khi cài](#2-yêu-cầu-trước-khi-cài)
-3. [Bước 1 — Tải về & Cài đặt trọn gói từ A–Z](#3-bước-1--tải-về--cài-đặt-trọn-gói-từ-a-z)
-4. [Bước 2 — Làm quen giao diện & các nút điều khiển nhanh](#4-bước-2--làm-quen-giao-diện--các-nút-điều-khiển-nhanh)
-5. [Bước 3 — Tùy biến màu sắc, độ đậm chữ & xoay nền](#5-bước-3--tùy-biến-màu-sắc-độ-đậm-chữ--xoay-nền)
-6. [Bước 4 — Đưa ảnh & video chất lượng gốc vào nền (`wallpapers/`)](#6-bước-4--đưa-ảnh--video-chất-lượng-gốc-vào-nền-wallpapers)
-7. [Bước 5 — Bảng theo dõi hạn mức Model trực tiếp (Aura Quota HUD)](#7-bước-5--bảng-theo-dõi-hạn-mức-model-trực-tiếp-aura-quota-hud)
-8. [Bước 6 — Chế độ thu gọn & trượt giao diện ngắm nền (Zen UI)](#8-bước-6--chế-độ-thu-gọn--trượt-giao-diện-ngắm-nền-zen-ui)
-9. [Phím tắt, Sửa lỗi & Gỡ cài đặt](#9-phím-tắt-sửa-lỗi--gỡ-cài-đặt)
+2. [Benchmark hiệu năng thực tế](#2-benchmark-hiệu-năng-thực-tế)
+3. [Yêu cầu trước khi cài](#3-yêu-cầu-trước-khi-cài)
+4. [Bước 1 — Tải về & Cài đặt trọn gói từ A–Z](#4-bước-1--tải-về--cài-đặt-trọn-gói-từ-a-z)
+5. [Bước 2 — Làm quen giao diện & các nút điều khiển nhanh](#5-bước-2--làm-quen-giao-diện--các-nút-điều-khiển-nhanh)
+6. [Bước 3 — Tùy biến màu sắc, độ đậm chữ & xoay nền](#6-bước-3--tùy-biến-màu-sắc-độ-đậm-chữ--xoay-nền)
+7. [Bước 4 — Đưa ảnh & video chất lượng gốc vào nền (`wallpapers/`)](#7-bước-4--đưa-ảnh--video-chất-lượng-gốc-vào-nền-wallpapers)
+8. [Bước 5 — Bảng theo dõi hạn mức Model trực tiếp (Aura Quota HUD)](#8-bước-5--bảng-theo-dõi-hạn-mức-model-trực-tiếp-aura-quota-hud)
+9. [Bước 6 — Chế độ thu gọn & trượt giao diện ngắm nền (Zen UI)](#9-bước-6--chế-độ-thu-gọn--trượt-giao-diện-ngắm-nền-zen-ui)
+10. [Phím tắt, Sửa lỗi & Gỡ cài đặt](#10-phím-tắt-sửa-lỗi--gỡ-cài-đặt)
 
 ---
 
@@ -27,7 +28,31 @@
 
 ---
 
-## 2. Yêu cầu trước khi cài
+## 2. Benchmark hiệu năng thực tế
+
+Đo trực tiếp trên **Windows x64** (`rustc 1.100.1`), khi **Antigravity IDE** đang phát video nền liên tục:
+
+| Hạng mục đo | Kết quả thực tế | Chi tiết |
+| :--- | :--- | :--- |
+| Kích thước file `.exe` (`release`) | **`518 KB`** | Pure `std` Rust, không dùng crate ngoài hay runtime phụ |
+| RAM tiến trình ngầm (`Daemon`) | **`1.20 MB`** WS (`1.59 MB` Private) | `3` threads · `82` handles |
+| CPU lúc nghỉ (`5s` idle) | **`0.00%`** (`0.00 ms` CPU) | Không tốn tài nguyên khi không có thay đổi |
+| Tốc độ build `aura_payload.js` (`58.5 KB`) | **`3.51 ms`** min (`12.39 ms` TB / 5 lần) | Nén CSS & JS siêu nhanh |
+| Độ trễ lệnh kiểm tra CDP (`verify`) | **`24 ms`** (TB / 3 lần) | Kết nối WebSocket trực tiếp với IDE |
+| Tốc độ khung hình UI khi đang phát video | **`60 FPS`** (`91` frames / `1.5s`, max `16.9 ms`) | Render mượt, không giật khựng |
+| Gánh nặng GPU & DOM | **`0` `backdrop-filter` · `0` `:has(`** | `16,600 B` CSS · chỉ `7` node DOM |
+| Độ trễ stream `HTTP Range 206` | **`14 ms`** (`64 KB` chunk đầu) | Đọc file cục bộ trực tiếp, giữ nguyên 100% độ nét |
+
+Bạn có thể tự kiểm tra lại bất cứ lúc nào bằng 2 lệnh:
+
+```powershell
+.\aura-vi.bat status
+.\aura-vi.bat verify
+```
+
+---
+
+## 3. Yêu cầu trước khi cài
 
 - **Hệ điều hành**: Windows 10 / 11 (64-bit).
 - **Ứng dụng**: **Antigravity IDE** đã cài trên máy.
@@ -38,7 +63,7 @@
 
 ---
 
-## 3. Bước 1 — Tải về & Cài đặt trọn gói từ A–Z
+## 4. Bước 1 — Tải về & Cài đặt trọn gói từ A–Z
 
 1. Tải mã nguồn về máy:
    ```powershell
@@ -60,7 +85,7 @@
 
 ---
 
-## 4. Bước 2 — Làm quen giao diện & các nút điều khiển nhanh
+## 5. Bước 2 — Làm quen giao diện & các nút điều khiển nhanh
 
 Sau khi nạp theme thành công, màn hình Antigravity sẽ có giao diện kính tối kèm **4 nút chức năng nhanh** ở thanh trên cùng:
 
@@ -75,7 +100,7 @@ Sau khi nạp theme thành công, màn hình Antigravity sẽ có giao diện k�
 
 ---
 
-## 5. Bước 3 — Tùy biến màu sắc, độ đậm chữ & xoay nền
+## 6. Bước 3 — Tùy biến màu sắc, độ đậm chữ & xoay nền
 
 Bấm nút **`✦ Aura`** ở góc trên phải (hoặc nhấn **`Ctrl+Shift+Alt+T`**) để mở **Aura Theme Studio**:
 
@@ -100,7 +125,7 @@ Ngoài giao diện tối mặc định, bạn có thể chuyển sang giao diệ
 
 ---
 
-## 6. Bước 4 — Đưa ảnh & video chất lượng gốc vào nền (`wallpapers/`)
+## 7. Bước 4 — Đưa ảnh & video chất lượng gốc vào nền (`wallpapers/`)
 
 Để tránh nặng trình duyệt và không bị giảm chất lượng ảnh/video:
 
@@ -114,7 +139,7 @@ Ngoài giao diện tối mặc định, bạn có thể chuyển sang giao diệ
 
 ---
 
-## 7. Bước 5 — Bảng theo dõi hạn mức Model trực tiếp (Aura Quota HUD)
+## 8. Bước 5 — Bảng theo dõi hạn mức Model trực tiếp (Aura Quota HUD)
 
 Bấm vào viên thuốc **`✦ Gemini · 5H ...% · 1W ...%`** ở góc trên phải để mở thẻ **AURA QUOTA**:
 
@@ -128,7 +153,7 @@ Bấm vào viên thuốc **`✦ Gemini · 5H ...% · 1W ...%`** ở góc trên p
 
 ---
 
-## 8. Bước 6 — Chế độ thu gọn & trượt giao diện ngắm nền (Zen UI)
+## 9. Bước 6 — Chế độ thu gọn & trượt giao diện ngắm nền (Zen UI)
 
 1. **Thu gọn thanh bên (`«` hoặc `Alt+S`)**: Thu gọn toàn bộ sidebar trái để có không gian đọc chat/code rộng toàn màn hình. Bấm lại nút `»` (hoặc nhấn `Alt+S`) để mở lại.
 
@@ -140,7 +165,7 @@ Bấm vào viên thuốc **`✦ Gemini · 5H ...% · 1W ...%`** ở góc trên p
 
 ---
 
-## 9. Phím tắt, Sửa lỗi & Gỡ cài đặt
+## 10. Phím tắt, Sửa lỗi & Gỡ cài đặt
 
 ### Bảng phím tắt nhanh
 
