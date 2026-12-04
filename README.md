@@ -1,5 +1,7 @@
 # Aura Theme (`aura-theme`)
 
+> 🇻🇳 **Tiếng Việt:** Xem [Hướng dẫn cài đặt & sử dụng chi tiết (kèm ảnh minh họa)](docs/HUONG_DAN_VI.md).
+
 Ultra-lightweight **Pure-Rust** CDP custom theme engine, lossless image/video wallpaper streamer, real-time Quota HUD & Zen UI toggle controls for **Antigravity IDE** — zero external crate dependencies, zero Node.js/Python runtime, zero live `backdrop-filter`, and zero CSS `:has()`.
 
 ## Highlights
