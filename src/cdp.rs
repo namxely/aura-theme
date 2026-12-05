@@ -108,12 +108,14 @@ pub fn clear_wallpaper(ws_url: &str) -> Result<(), String> {
     Ok(())
 }
 
-pub fn read_live_config(ws_url: &str) -> Result<Option<String>, String> {
+pub fn read_live_config(ws_url: &str) -> Result<(Option<String>, u16), String> {
     let mut ws = WsClient::connect(ws_url)?;
-    let expr = "window.__AURA_ENGINE__ ? JSON.stringify(window.__AURA_ENGINE__.getConfig()) : ''";
+    let expr = "window.__AURA_ENGINE__ ? (window.__AURA_WALLPAPER__?.getMediaState?.().port || 0) + '|' + JSON.stringify(window.__AURA_ENGINE__.getConfig()) : ''";
     let res = cdp_call(&mut ws, 1, "Runtime.evaluate", &format!("{{\"expression\":{},\"returnByValue\":true}}", escape_str(expr)))?;
     let val = res.get("result").and_then(|r| r.get("value")).and_then(|x| x.as_str()).unwrap_or("");
-    if val.is_empty() { Ok(None) } else { Ok(Some(val.to_string())) }
+    if val.is_empty() { return Ok((None, 0)); }
+    let Some((p_str, cfg_str)) = val.split_once('|') else { return Ok((Some(val.to_string()), 0)); };
+    Ok((Some(cfg_str.to_string()), p_str.parse::<u16>().unwrap_or(0)))
 }
 
 pub fn verify_target(ws_url: &str) -> Result<JsonValue, String> {

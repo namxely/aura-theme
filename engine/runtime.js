@@ -28,7 +28,9 @@
   function loadConfig() {
     try {
       const raw = localStorage.getItem(CFG_KEY);
-      return raw ? { ...DEFAULTS, ...JSON.parse(raw) } : { ...DEFAULTS };
+      const c = raw ? { ...DEFAULTS, ...JSON.parse(raw) } : { ...DEFAULTS };
+      c.rotateMedia = 'auto';
+      return c;
     } catch {
       return { ...DEFAULTS };
     }
@@ -89,8 +91,9 @@
     root.setAttribute('data-aura-theme', preset.id);
     root.setAttribute('data-aura-mode', preset.mode || 'dark');
     root.setAttribute('data-aura-compact', cfg.compact ? '1' : '0');
-    window.__AURA_WALLPAPER__?.setBlur(cfg.blur);
-    window.__AURA_WALLPAPER__?.setRotate(cfg.rotateMedia);
+    const wp = window.__AURA_WALLPAPER__;
+    wp?.setBlur(cfg.blur);
+    wp?.applyOrientation?.();
     window.__AURA_HUD__?.refresh?.();
     window.__AURA_DRAWER__?.refresh?.();
 
@@ -99,67 +102,31 @@
   }
 
   function getStatus() {
-    const style = document.getElementById('aura-theme-style');
-    const txt = style?.textContent || '';
-    const v = document.getElementById('aura-bg-video');
+    const style = document.getElementById('aura-theme-style'), txt = style?.textContent || '', v = document.getElementById('aura-bg-video');
+    const wp = window.__AURA_WALLPAPER__, dr = window.__AURA_DRAWER__?.getState?.();
     return {
-      active: Boolean(style && document.getElementById('aura-bg-layer')),
-      version: VERSION,
-      themeId: cfg.themeId,
-      lang: cfg.lang,
-      mediaFile: cfg.mediaFile,
-      rotateMedia: cfg.rotateMedia,
-      appliedAngle: window.__AURA_WALLPAPER__?.getAppliedAngle?.() ?? 0,
-      videoReady: v ? v.readyState : -1,
-      mode: document.documentElement.getAttribute('data-aura-mode') || 'dark',
-      hasLiveBlur: txt.includes('backdrop-filter'),
-      hasCssHas: txt.includes(':has('),
-      styleBytes: txt.length,
-      presetCount: PRESETS.length,
-      sidebarHidden: Boolean(window.__AURA_DRAWER__?.getState?.().sidebarHidden),
-      curtainDown: Boolean(window.__AURA_DRAWER__?.getState?.().curtainDown),
+      active: Boolean(style && document.getElementById('aura-bg-layer')), version: VERSION, themeId: cfg.themeId, lang: cfg.lang,
+      mediaFile: cfg.mediaFile, rotateMedia: wp?.getFileRotate?.() || 'auto', appliedAngle: wp?.getAppliedAngle?.() ?? 0,
+      videoReady: v ? v.readyState : -1, videoPlaying: Boolean(v && !v.paused && v.readyState >= 2),
+      mode: document.documentElement.getAttribute('data-aura-mode') || 'dark', hasLiveBlur: txt.includes('backdrop-filter'),
+      hasCssHas: txt.includes(':has('), styleBytes: txt.length, presetCount: PRESETS.length,
+      sidebarHidden: Boolean(dr?.sidebarHidden), curtainDown: Boolean(dr?.curtainDown),
     };
   }
-
   function destroy() {
-    clearTimeout(saveTimer);
-    clearInterval(rotateTimer);
-    visAc.abort();
-    window.__AURA_STUDIO__?.destroy();
-    window.__AURA_HUD__?.destroy();
-    window.__AURA_DRAWER__?.destroy?.();
+    clearTimeout(saveTimer); clearInterval(rotateTimer); visAc.abort();
+    [window.__AURA_STUDIO__, window.__AURA_HUD__, window.__AURA_DRAWER__].forEach((m) => m?.destroy?.());
     window.__AURA_WALLPAPER__?.release();
-    document.getElementById('aura-theme-style')?.remove();
-    document.getElementById('aura-bg-layer')?.remove();
+    ['aura-theme-style', 'aura-bg-layer'].forEach((id) => document.getElementById(id)?.remove());
     const root = document.documentElement;
-    root.removeAttribute('data-aura-bold');
-    root.removeAttribute('data-aura-theme');
-    root.removeAttribute('data-aura-mode');
-    root.removeAttribute('data-aura-compact');
+    ['bold', 'theme', 'mode', 'compact'].forEach((k) => root.removeAttribute(`data-aura-${k}`));
     delete window.__AURA_ENGINE__;
   }
-
-  ensureDom();
-  applyConfig(cfg, { skipSave: true });
-  window.__AURA_WALLPAPER__?.restoreWallpaper();
-  const openStudio = window.__AURA_STUDIO__
-    ? window.__AURA_STUDIO__.init(PRESETS, () => cfg, (next) => applyConfig(next))
-    : () => {};
-  window.__AURA_HUD__?.init(PRESETS, () => cfg, (next) => applyConfig(next));
+  ensureDom(); applyConfig(cfg, { skipSave: true }); window.__AURA_WALLPAPER__?.restoreWallpaper();
+  const openStudio = window.__AURA_STUDIO__ ? window.__AURA_STUDIO__.init(PRESETS, () => cfg, (n) => applyConfig(n)) : () => {};
+  window.__AURA_HUD__?.init(PRESETS, () => cfg, (n) => applyConfig(n));
   window.__AURA_DRAWER__?.init?.(() => cfg);
-
-  document.addEventListener('visibilitychange', () => {
-    scheduleRotation();
-    window.__AURA_WALLPAPER__?.handleVisibility();
-  }, { signal: visAc.signal });
-  window.addEventListener('resize', () => window.__AURA_WALLPAPER__?.setRotate(cfg.rotateMedia), { signal: visAc.signal });
-
-  window.__AURA_ENGINE__ = {
-    version: VERSION,
-    applyConfig,
-    getConfig: () => ({ ...cfg }),
-    getStatus,
-    openStudio,
-    destroy,
-  };
+  document.addEventListener('visibilitychange', () => { scheduleRotation(); window.__AURA_WALLPAPER__?.handleVisibility(); }, { signal: visAc.signal });
+  window.addEventListener('resize', () => window.__AURA_WALLPAPER__?.applyOrientation?.(), { signal: visAc.signal });
+  window.__AURA_ENGINE__ = { version: VERSION, applyConfig, getConfig: () => ({ ...cfg }), getStatus, openStudio, destroy };
 })();
